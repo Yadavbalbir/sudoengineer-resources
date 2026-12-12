@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #07070a; --ink: #f2f2f5; --mu: #8a8a99; --line: #ffffff14; --lime: #c6ff3d; --cyan: #3de0ff; --violet: #8b6cff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Space Grotesk", system-ui, sans-serif; }
+  body { overflow-x: hidden; }
+  body.loading { overflow: hidden; }
+  h1, h2, h3, p, ul { margin: 0; font-weight: 400; }
+  em { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; }
+  .mono { font-family: "JetBrains Mono", monospace; }
+  section { position: relative; z-index: 1; }
+  .socials a { color: inherit; text-decoration: none; }
+  .tag { position: fixed; bottom: 14px; left: 14px; z-index: 90; font: 500 10px/1 "JetBrains Mono"; letter-spacing: .5px;
+    padding: 8px 11px; border-radius: 99px; background: #000a; border: 1px solid #ffffff22; color: #b9b9c6; }
+
+  /* aurora: one fixed background shared by the whole page */
+  .aurora { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .blob { position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; filter: blur(90px); opacity: .32; }
+  .b1 { background: var(--violet); left: -20vmax; top: -25vmax; }
+  .b2 { background: var(--cyan); right: -25vmax; top: 10vh; opacity: .18; }
+  .b3 { background: var(--lime); left: 20vw; bottom: -40vmax; opacity: .12; }
+  .grain { position: fixed; inset: 0; z-index: 2; pointer-events: none; opacity: .06;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+  /* BOOT: Claude builds the site from GitHub */
+  .boot { position: fixed; inset: 0; z-index: 100; pointer-events: none; }
+  .boot .half { position: absolute; left: 0; right: 0; height: 50.5%; background: #050507; }
+  .boot .bt { top: 0; border-bottom: 1px solid #ffffff10; } .boot .bb { bottom: 0; }
+  .term { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(88vw, 760px); z-index: 2;
+    border: 1px solid #ffffff1c; border-radius: 14px; background: #0c0c11; box-shadow: 0 30px 80px #000c; overflow: hidden; }
+  .term .bar3 { display: flex; gap: 7px; padding: 12px 14px; border-bottom: 1px solid #ffffff10; align-items: center; }
+  .term .bar3 i { width: 11px; height: 11px; border-radius: 50%; background: #2a2a33; }
+  .term .bar3 span { margin-left: 10px; font: 500 11px "JetBrains Mono"; color: var(--mu); }
+  .term .body { padding: 18px 20px 22px; font: 400 clamp(11px, 1.55vmin, 15px)/1.75 "JetBrains Mono"; color: #cfcfda; min-height: 15em; }
+  .term .cmd { color: var(--ink); } .term .cmd b { color: var(--lime); font-weight: 400; }
+  .term .line { visibility: hidden; color: var(--mu); } .term .line .k { color: var(--cyan); } .term .line .ok { color: var(--lime); }
+  .caret { display: inline-block; width: .6em; height: 1.1em; background: var(--lime); vertical-align: -.2em; margin-left: 2px; }
+  .prog { margin-top: 12px; height: 4px; border-radius: 4px; background: #ffffff12; overflow: hidden; }
+  .prog i { display: block; height: 100%; background: linear-gradient(90deg, var(--violet), var(--cyan), var(--lime)); transform-origin: left; transform: scaleX(0); }
+
+  /* HERO: the name is made of particles */
+  .hero { height: 100vh; overflow: hidden; }
+  #particles { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .nav { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 22px 4vw; z-index: 3;
+    font: 500 13px "JetBrains Mono"; color: #c9c9d4; }
+  .nav .links { display: flex; gap: 26px; } .nav .logo { color: var(--ink); font-weight: 700; }
+  .hero-ui { position: absolute; left: 0; right: 0; bottom: 12vh; text-align: center; z-index: 3; padding: 0 6vw; }
+  .hero-ui h1 { font: 500 clamp(18px, 3.2vmin, 34px)/1.3 "Space Grotesk"; color: #dcdce6; }
+  .hero-ui h1 em { color: var(--lime); font-size: 1.15em; }
+  .status { margin-top: 2.2vh; display: inline-flex; gap: 10px; align-items: center; font: 500 12px "JetBrains Mono"; color: var(--mu);
+    padding: 8px 14px; border: 1px solid #ffffff1c; border-radius: 99px; }
+  .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 0 #c6ff3d88; }
+
+  /* STATS + contribution graph */
+  .stats { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; gap: 4.5vh; padding: 10vh 7vw; }
+  .eyebrow { font: 500 clamp(11px, 1.5vmin, 14px) "JetBrains Mono"; color: var(--mu); }
+  .eyebrow .get { color: var(--cyan); } .eyebrow .ok { color: var(--lime); }
+  .h2 { font: 700 clamp(40px, 9vmin, 120px)/.95 "Space Grotesk"; letter-spacing: -.03em; }
+  .h2 em { color: var(--lime); font-size: 1.08em; letter-spacing: 0; }
+  .nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2vmin; border-top: 1px solid var(--line); padding-top: 3vh; }
+  .num b { display: block; font: 700 clamp(34px, 7vmin, 96px)/1 "Space Grotesk"; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .num span { font: 500 clamp(11px, 1.5vmin, 14px) "JetBrains Mono"; color: var(--mu); }
+  .graph { border: 1px solid var(--line); border-radius: 16px; padding: 2.2vmin; background: #0b0b10cc; }
+  .cells { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 1fr); gap: .45vmin; }
+  .cell { aspect-ratio: 1; border-radius: 22%; background: #16161d; }
+  .graph .gl { display: flex; justify-content: space-between; margin-top: 1.6vmin; font: 500 clamp(10px, 1.4vmin, 13px) "JetBrains Mono"; color: var(--mu); }
+  .legend5 { display: inline-flex; gap: 4px; align-items: center; } .legend5 i { width: 10px; height: 10px; border-radius: 3px; }
+
+  /* MARQUEE */
+  .marq { padding: 8vh 0; overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #07070acc; }
+  .row { display: flex; white-space: nowrap; font: 700 13vmin/1.05 "Space Grotesk"; letter-spacing: -.03em; will-change: transform; }
+  .row span { padding-right: 3vmin; }
+  .row.outline { color: transparent; -webkit-text-stroke: 1.5px #ffffff55; }
+  .row em { color: var(--lime); letter-spacing: 0; }
+
+  /* WORK: stacked project cards */
+  .work { height: 100vh; overflow: hidden; perspective: 1600px; }
+  .work-head { position: absolute; top: 5vh; left: 7vw; right: 7vw; display: flex; justify-content: space-between; align-items: baseline; z-index: 20; }
+  .work-head h2 { font: 700 clamp(28px, 5vmin, 64px)/1 "Space Grotesk"; letter-spacing: -.03em; }
+  .work-head h2 em { color: var(--lime); }
+  .deck { position: absolute; inset: 15vh 7vw 6vh; transform-style: preserve-3d; }
+  .card { position: absolute; inset: 0; border-radius: 3vmin; overflow: hidden; background: #0d0d13; border: 1px solid #ffffff1a;
+    display: grid; grid-template-columns: 1.05fr 1fr; transform-origin: 50% 0%; box-shadow: 0 -20px 60px #000a;
+    background-image: radial-gradient(ellipse at 85% 50%, color-mix(in srgb, var(--acc) 22%, transparent), transparent 60%); }
+  .shade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 5; }
+  .info { padding: 4.5vmin; display: flex; flex-direction: column; justify-content: space-between; gap: 2vmin; position: relative; z-index: 2; }
+  .meta { display: flex; justify-content: space-between; gap: 2vmin; font: 500 clamp(10px, 1.45vmin, 14px) "JetBrains Mono"; color: var(--mu); }
+  .meta .path { color: var(--acc); }
+  .card h3 { font: 700 calc(var(--fit, 1) * min(12vmin, 7.4vw))/.88 "Space Grotesk"; letter-spacing: -.045em; white-space: nowrap; }
+  .card p { font: 400 clamp(14px, 2.2vmin, 24px)/1.45 "Space Grotesk"; color: #c4c4cf; max-width: 32ch; }
+  .tags { display: flex; flex-wrap: wrap; gap: 1vmin; }
+  .tags span { font: 500 clamp(10px, 1.4vmin, 13px) "JetBrains Mono"; padding: .8vmin 1.4vmin; border-radius: 99px; border: 1px solid #ffffff26; color: #dcdce6; }
+  .gh { display: flex; gap: 3vmin; font: 500 clamp(11px, 1.6vmin, 15px) "JetBrains Mono"; color: #dcdce6; align-items: center; }
+  .gh span { display: inline-flex; gap: .8vmin; align-items: center; }
+  .gh svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+  .gh .dot { width: .8em; height: .8em; border-radius: 50%; display: inline-block; }
+  .art { position: relative; display: grid; place-items: center; }
+  .art svg { width: 92%; height: 92%; overflow: visible; }
+  .art svg * { vector-effect: non-scaling-stroke; }
+
+  /* LANGUAGES */
+  .langs { min-height: 100vh; padding: 12vh 7vw; display: grid; grid-template-columns: 1fr 1fr; gap: 6vmin; align-items: center; }
+  .donut-wrap { position: relative; width: min(42vmin, 100%); aspect-ratio: 1; justify-self: center; }
+  .donut { width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
+  .donut-wrap .center { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+  .donut-wrap .center b { font: 700 11vmin/1 "Space Grotesk"; letter-spacing: -.03em; }
+  .donut-wrap .center span { font: 500 clamp(11px, 1.5vmin, 14px) "JetBrains Mono"; color: var(--mu); }
+  .legend { list-style: none; padding: 0; margin-top: 4vh; display: grid; gap: 1.6vmin; }
+  .legend li { display: grid; grid-template-columns: 12ch 1fr 5ch; gap: 2vmin; align-items: center; font: 500 clamp(12px, 1.7vmin, 16px) "JetBrains Mono"; }
+  .legend .track { height: 6px; border-radius: 6px; background: #ffffff10; overflow: hidden; }
+  .legend .track i { display: block; height: 100%; border-radius: 6px; transform-origin: left; }
+  .legend .pc { text-align: right; color: var(--mu); }
+
+  /* CONTACT */
+  .contact { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 10vh 6vw 14vh; gap: 4vh; }
+  .contact .big { font: 700 clamp(56px, 15vmin, 220px)/.9 "Space Grotesk"; letter-spacing: -.045em; perspective: 800px; }
+  .contact .big em { color: var(--lime); letter-spacing: 0; }
+  .btn { display: inline-flex; gap: 12px; align-items: center; padding: 2.2vmin 4vmin; border-radius: 99px; background: var(--lime); color: #0a0a0a;
+    font: 700 clamp(14px, 2.2vmin, 22px) "Space Grotesk"; text-decoration: none; }
+  .btn svg { width: 1em; height: 1em; }
+  .socials { display: flex; gap: 4vmin; font: 500 clamp(11px, 1.6vmin, 15px) "JetBrains Mono"; color: #c9c9d4; }
+  .foot { position: absolute; bottom: 4vh; left: 7vw; right: 7vw; display: flex; justify-content: space-between; font: 500 12px "JetBrains Mono"; color: var(--mu); }
+
+  @media (max-aspect-ratio: 4/5) {
+    .nav .links { display: none; }
+    .nums { grid-template-columns: repeat(2, 1fr); row-gap: 3vh; }
+    .deck { inset: 13vh 5vw 5vh; }
+    .work-head { left: 5vw; right: 5vw; } .work-head .mono { display: none; }
+    .card { grid-template-columns: 1fr; grid-template-rows: 38% 1fr; }
+    .card .art { order: -1; }
+    .card .art svg { width: 78%; height: 78%; }
+    .card h3 { font-size: calc(var(--fit, 1) * 17vw); }
+    .info { padding: 4.5vmin 5vmin 5vmin; }
+    .langs { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body class="loading">
+<div class="aurora"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="grain"></div>
+<div class="tag">DEMO · sample data · set GITHUB_USER to use yours</div>
+
+<!-- 0. BOOT -->
+<div class="boot">
+  <div class="half bt"></div><div class="half bb"></div>
+  <div class="term">
+    <div class="bar3"><i></i><i></i><i></i><span>claude — ~/portfolio</span></div>
+    <div class="body">
+      <div class="cmd">&gt; <span class="typed"></span><span class="caret"></span></div>
+      <div class="line" data-text="Connecting to GitHub"><span class="k">●</span> <span class="t"></span> <span class="ok"></span></div>
+      <div class="line" data-text="Found 42 public repositories"><span class="k">●</span> <span class="t"></span> <span class="ok"></span></div>
+      <div class="line" data-text="Reading READMEs, stars, languages"><span class="k">●</span> <span class="t"></span> <span class="ok"></span></div>
+      <div class="line" data-text="Picked the 6 best projects"><span class="k">●</span> <span class="t"></span> <span class="ok"></span></div>
+      <div class="line" data-text="Animating with gsap-skills"><span class="k">●</span> <span class="t"></span> <span class="ok"></span></div>
+      <div class="prog"><i></i></div>
+    </div>
+  </div>
+</div>
+
+<!-- 1. HERO -->
+<section class="hero" id="hero">
+  <canvas id="particles"></canvas>
+  <nav class="nav"><span class="logo"></span><span class="links"><span>Work</span><span>Stack</span><span>Contact</span></span></nav>
+  <div class="hero-ui">
+    <h1></h1>
+    <div class="status"><i class="pulse"></i><span class="where"></span></div>
+  </div>
+</section>
+
+<!-- 2. STATS -->
+<section class="stats" id="stats">
+  <div class="eyebrow"><span class="get">GET</span> api.github.com/users/<span class="login">aarav-dev</span> &nbsp;<span class="ok">200 OK</span></div>
+  <h2 class="h2 stats-h"></h2>
+  <div class="nums"></div>
+  <div class="graph"><div class="cells"></div>
+    <div class="gl"><span class="contrib"></span><span class="legend5">Less <i style="background:#16161d"></i><i style="background:#26330f"></i><i style="background:#4b7410"></i><i style="background:#8cc21a"></i><i style="background:#c6ff3d"></i> More</span></div>
+  </div>
+</section>
+
+<!-- 3. MARQUEE -->
+<section class="marq" id="marq">
+  <div class="row r1"></div>
+  <div class="row r2 outline"></div>
+</section>
+
+<!-- 4. WORK -->
+<section class="work" id="work">
+  <div class="work-head"><h2>Selected <em>work</em></h2><span class="mono eyebrow">pulled from github.com/<span class="login">aarav-dev</span></span></div>
+  <div class="deck"></div>
+</section>
+
+<!-- 5. LANGUAGES -->
+<section class="langs" id="langs">
+  <div>
+    <div class="eyebrow mono">languages across all repos</div>
+    <h2 class="h2" style="margin-top:2vh">What I write <em>most.</em></h2>
+    <ul class="legend"></ul>
+  </div>
+  <div class="donut-wrap"><svg class="donut" viewBox="0 0 200 200"></svg><div class="center"><b class="lcount">0</b><span>languages</span></div></div>
+</section>
+
+<!-- 6. CONTACT -->
+<section class="contact" id="contact">
+  <div class="eyebrow mono">what's next?</div>
+  <h2 class="big">Let's build <em>something.</em></h2>
+  <a class="btn" href="#" target="_blank" rel="noopener">Say hello <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+  <div class="socials"></div>
+  <div class="foot"><span class="copy"></span><span>Built from GitHub with Claude + GSAP skills</span></div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrambleTextPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/TextPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/DrawSVGPlugin.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger, SplitText, ScrambleTextPlugin, TextPlugin, DrawSVGPlugin);
+gsap.config({ nullTargetWarn: false }); // some cards have no dots to animate; that is fine
+
+/* ------------------------------------------------------------------
+   YOUR SETTINGS. This is the only part you need to edit.
+   GITHUB_USER: your username. Leave it empty to see the sample
+   profile (DEMO data). With a username, the site pulls your public
+   profile and your top 6 non-fork repos (by stars) from the public
+   GitHub API, every time the page loads.
+------------------------------------------------------------------- */
+const GITHUB_USER = "";
+const ME = {
+  tagline: "Full-stack engineer building fast, <em>playful</em> products.", // one line, <em> = the italic word
+  status: "Bengaluru · open to work",
+  email: "",      // "you@example.com" (the Say hello button opens it)
+  linkedin: "",   // "https://www.linkedin.com/in/your-handle"
+  stack: ["TypeScript", "React", "Next.js", "Node", "Python", "Go"],
+  stack2: ["Rust", "Postgres", "Redis", "AWS", "Docker", "WebGL"],
+};
+const SAMPLE = {
+  live: false, repoCount: 42,
+  user: { login: "aarav-dev", name: "AARAV MEHTA", short: ["AARAV", "MEHTA"] },
+  stats: [{ v: 42, l: "public repos" }, { v: 1284, l: "commits this year" }, { v: 318, l: "stars earned" }, { v: 9, l: "languages" }],
+  repos: [
+    { name: "Pulse", repo: "pulse", desc: "Real-time analytics dashboard. Events stream in, charts redraw live.", lang: "TypeScript", stars: 126, forks: 18, tags: ["Next.js", "WebSockets", "ClickHouse"] },
+    { name: "Lumen", repo: "lumen", desc: "Voice notes in, clean searchable docs out. An AI notebook for meetings.", lang: "Python", stars: 84, forks: 11, tags: ["FastAPI", "Whisper", "pgvector"] },
+    { name: "Orbit", repo: "orbit", desc: "Fly through the solar system in your browser, to scale.", lang: "JavaScript", stars: 57, forks: 9, tags: ["Three.js", "WebGL", "GSAP"] },
+    { name: "Quill", repo: "quill", desc: "A markdown blog engine that ships zero JavaScript by default.", lang: "Rust", stars: 31, forks: 4, tags: ["Rust", "SSG", "Markdown"] },
+    { name: "Relay", repo: "relay", desc: "Chat rooms with end-to-end encryption and offline sync.", lang: "Go", stars: 12, forks: 3, tags: ["Go", "WebRTC", "Redis"] },
+    { name: "Sketchbook", repo: "sketchbook", desc: "A multiplayer whiteboard where every stroke syncs in real time.", lang: "TypeScript", stars: 8, forks: 2, tags: ["React", "CRDT", "Canvas"] },
+  ],
+  langs: [["TypeScript", 38], ["Python", 22], ["Go", 14], ["Rust", 11], ["JavaScript", 9], ["Other", 6]],
+};
+const LANG_COLORS = { TypeScript: "#3178c6", Python: "#4b8bbe", Go: "#00add8", Rust: "#dea584", JavaScript: "#f1e05a", Java: "#b07219", "C++": "#f34b7d", C: "#7a7a7a",
+  "C#": "#178600", Kotlin: "#A97BFF", Swift: "#F05138", Dart: "#00B4AB", Ruby: "#cc342d", PHP: "#4F5D95", HTML: "#e34c26", CSS: "#663399", SCSS: "#c6538c",
+  Vue: "#41b883", Svelte: "#ff3e00", Shell: "#89e051", "Jupyter Notebook": "#DA5B0B", Other: "#8a8a99" };
+const ACCENTS = ["#c6ff3d", "#3de0ff", "#8b6cff", "#ff7a45", "#ff4fa3", "#ffd23f"];
+
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+async function loadData() {
+  if (!GITHUB_USER) return SAMPLE;
+  try {
+    const api = (p) => fetch("https://api.github.com/" + p).then((r) => { if (!r.ok) throw r.status; return r.json(); });
+    const [u, list] = await Promise.all([api("users/" + GITHUB_USER), api(`users/${GITHUB_USER}/repos?per_page=100`)]);
+    const data = build(u, list);
+    try { localStorage.setItem("gh:" + GITHUB_USER, JSON.stringify(data)); } catch {}
+    return data;
+  } catch (e) {
+    // GitHub unreachable or rate-limited: use the copy saved on the last good load, else the sample (with a notice)
+    console.warn("GitHub API failed", e);
+    try { const saved = JSON.parse(localStorage.getItem("gh:" + GITHUB_USER)); if (saved) return saved; } catch {}
+    return { ...SAMPLE, failed: true };
+  }
+}
+
+function build(u, list) {
+  const own = list.filter((r) => !r.fork);
+  const byLang = {};
+  own.forEach((r) => r.language && (byLang[r.language] = (byLang[r.language] || 0) + 1));
+  const total = Object.values(byLang).reduce((a, b) => a + b, 0) || 1;
+  const langs = Object.entries(byLang).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, v]) => [k, Math.round((v / total) * 100)]);
+  const name = (u.name || u.login).toUpperCase();
+  return {
+    live: true, repoCount: u.public_repos, pushed: own.map((r) => r.pushed_at).filter(Boolean),
+    user: { login: u.login, name, short: name.split(/\s+/).slice(0, 2) },
+    stats: [{ v: u.public_repos, l: "public repos" }, { v: own.reduce((a, r) => a + r.stargazers_count, 0), l: "stars earned" },
+            { v: u.followers, l: "followers" }, { v: Object.keys(byLang).length, l: "languages" }],
+    repos: own.sort((a, b) => b.stargazers_count - a.stargazers_count).slice(0, 6).map((r) => ({
+      name: esc(r.name), repo: esc(r.name), desc: esc(r.description || ""), lang: esc(r.language || "Other"), stars: r.stargazers_count, forks: r.forks_count,
+      tags: (r.topics || []).slice(0, 3).map(esc) })),
+    langs,
+  };
+}
+
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s) => gsap.utils.toArray(s);
+const NS = "http://www.w3.org/2000/svg";
+function rng(seed) { return () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+
+/* ------------------------------ Generative card art ------------------------------ */
+function art(kind, acc) {
+  const r = rng(kind * 97 + 13), sw = `stroke="${acc}" fill="none" stroke-width="1.6" stroke-linecap="round"`;
+  let s = "";
+  if (kind === 0) { // live waves
+    for (let k = 0; k < 9; k++) { let d = ""; const y0 = 80 + k * 30, a = 10 + r() * 30, f = 1 + r() * 2.5, ph = r() * 6;
+      for (let x = 0; x <= 400; x += 8) d += (x ? " L" : "M") + x + " " + (y0 + Math.sin(x / 400 * Math.PI * 2 * f + ph) * a).toFixed(1);
+      s += `<path class="d" d="${d}" ${sw} opacity="${(0.25 + k / 12).toFixed(2)}"/>`; }
+  } else if (kind === 1) { // rings
+    for (let k = 0; k < 9; k++) s += `<circle class="d" cx="200" cy="200" r="${20 + k * 21}" ${sw} opacity="${(1 - k / 11).toFixed(2)}" ${k % 3 === 1 ? 'stroke-dasharray="4 8"' : ""}/>`;
+    for (let k = 0; k < 7; k++) { const a = r() * 6.28, rr = 41 + Math.floor(r() * 8) * 21; s += `<circle class="p" cx="${(200 + Math.cos(a) * rr).toFixed(1)}" cy="${(200 + Math.sin(a) * rr).toFixed(1)}" r="5" fill="${acc}"/>`; }
+  } else if (kind === 2) { // orbits
+    for (let k = 0; k < 6; k++) { const rx = 50 + k * 28, ry = rx * 0.38, rot = -18;
+      s += `<ellipse class="d" cx="200" cy="200" rx="${rx}" ry="${ry}" transform="rotate(${rot} 200 200)" ${sw} opacity="${(1 - k / 8).toFixed(2)}"/>`;
+      const a = r() * 6.28, x = Math.cos(a) * rx, y = Math.sin(a) * ry, c = Math.cos(rot * Math.PI / 180), si = Math.sin(rot * Math.PI / 180);
+      s += `<circle class="p" cx="${(200 + x * c - y * si).toFixed(1)}" cy="${(200 + x * si + y * c).toFixed(1)}" r="${4 + r() * 6}" fill="${acc}"/>`; }
+    s += `<circle class="p" cx="200" cy="200" r="22" fill="${acc}"/>`;
+  } else if (kind === 3) { // contour lines
+    for (let k = 0; k < 12; k++) { let d = ""; const y0 = 40 + k * 28;
+      for (let x = 0; x <= 400; x += 10) { const n = Math.sin(x / 60 + k * 0.4) * 18 + Math.sin(x / 23 + k) * 6; d += (x ? " L" : "M") + x + " " + (y0 + n).toFixed(1); }
+      s += `<path class="d" d="${d}" ${sw} opacity="${(0.3 + (k % 4) / 5).toFixed(2)}"/>`; }
+  } else if (kind === 4) { // network
+    const pts = Array.from({ length: 16 }, () => [40 + r() * 320, 40 + r() * 320]);
+    pts.forEach((p, i) => pts.forEach((q, j) => { if (j > i && Math.hypot(p[0] - q[0], p[1] - q[1]) < 120) s += `<path class="d" d="M${p[0].toFixed(1)} ${p[1].toFixed(1)} L${q[0].toFixed(1)} ${q[1].toFixed(1)}" ${sw} opacity=".55"/>`; }));
+    pts.forEach((p) => (s += `<circle class="p" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${3 + r() * 5}" fill="${acc}"/>`));
+  } else { // dots + scribble
+    for (let x = 30; x <= 370; x += 34) for (let y = 30; y <= 370; y += 34) s += `<circle class="p" cx="${x}" cy="${y}" r="2" fill="#ffffff40"/>`;
+    let d = "M60 300"; for (let k = 0; k < 9; k++) d += ` C${(60 + r() * 280).toFixed(0)} ${(60 + r() * 280).toFixed(0)}, ${(60 + r() * 280).toFixed(0)} ${(60 + r() * 280).toFixed(0)}, ${(60 + r() * 280).toFixed(0)} ${(60 + r() * 280).toFixed(0)}`;
+    s += `<path class="d" d="${d}" stroke="${acc}" fill="none" stroke-width="3" stroke-linecap="round"/>`;
+  }
+  return `<svg viewBox="0 0 400 400"><g class="spin">${s}</g></svg>`;
+}
+const ICON_STAR = '<svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .67.42l1.88 3.8 4.2.61a.75.75 0 0 1 .41 1.28l-3.04 2.96.72 4.18a.75.75 0 0 1-1.09.79L8 12.33l-3.75 1.97a.75.75 0 0 1-1.09-.79l.72-4.18L.84 6.37a.75.75 0 0 1 .41-1.28l4.2-.61L7.33.67A.75.75 0 0 1 8 .25Z"/></svg>';
+const ICON_FORK = '<svg viewBox="0 0 16 16"><path d="M5 5.37v.88c0 .41.34.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.88a2.25 2.25 0 1 1 1.5 0v.88A2.25 2.25 0 0 1 10.25 8.5h-1.5v2.13a2.25 2.25 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.88a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z"/></svg>';
+
+/* ------------------------------ Render the data into the page ------------------------------ */
+function render(D) {
+  $$(".login").forEach((el) => (el.textContent = D.user.login));
+  document.title = `${D.user.name.replace(/\b\w+/g, (w) => w[0] + w.slice(1).toLowerCase())} · Portfolio`;
+  $(".logo").textContent = D.user.login;
+  $(".hero-ui h1").innerHTML = ME.tagline;
+  $(".where").textContent = ME.status;
+  $(".stats-h").innerHTML = D.live ? "Every repo, <em>counted.</em>" : "Every commit, <em>counted.</em>";
+  if (D.live) $(".tag").remove();
+  if (D.failed) $(".tag").textContent = `Could not load github.com/${GITHUB_USER}. Check the username, or reload in a minute. Showing sample data.`;
+  const row = (list) => { const t = list.map((w, i) => (i === 2 ? `<em>${w}</em>` : w.toUpperCase())).join(" · ") + " ·"; return `<span>${t}</span><span>${t}</span>`; };
+  $(".r1").innerHTML = row(ME.stack); $(".r2").innerHTML = row(ME.stack2);
+  const gh = `https://github.com/${D.user.login}`;
+  $(".btn").href = ME.email ? `mailto:${ME.email}` : gh;
+  $(".socials").innerHTML = [["GitHub", gh], ["LinkedIn", ME.linkedin], ["Email", ME.email && `mailto:${ME.email}`]]
+    .filter(([, u]) => u).map(([l, u]) => `<a href="${u}" target="_blank" rel="noopener"><span>${l}</span></a>`).join("");
+  $(".copy").textContent = `© ${new Date().getFullYear()} ${D.user.login}`;
+  const lines = $$(".term .line");
+  lines[1].dataset.text = `Found ${D.repoCount} public repositories`;
+  lines[3].dataset.text = `Picked the ${D.repos.length} best projects`;
+  $(".nums").innerHTML = D.stats.map((s) => `<div class="num"><b data-to="${s.v}">0</b><span>${s.l}</span></div>`).join("");
+  $(".deck").innerHTML = D.repos.map((p, i) => `
+    <article class="card" style="--acc:${ACCENTS[i % 6]}">
+      <div class="info">
+        <div class="meta"><span>${String(i + 1).padStart(2, "0")} / ${String(D.repos.length).padStart(2, "0")}</span><span class="path">github.com/${D.user.login}/${p.repo}</span></div>
+        <div><h3 style="--fit:${Math.min(1, 7 / p.name.length).toFixed(2)}">${p.name}</h3></div>
+        <p>${p.desc}</p>
+        <div class="tags">${p.tags.map((t) => `<span>${t}</span>`).join("")}</div>
+        <div class="gh"><span>${ICON_STAR}${p.stars}</span><span>${ICON_FORK}${p.forks}</span><span><i class="dot" style="background:${LANG_COLORS[p.lang] || "#8a8a99"}"></i>${p.lang}</span></div>
+      </div>
+      <div class="art">${art(i % 6, ACCENTS[i % 6])}</div>
+      <div class="shade"></div>
+    </article>`).join("");
+  // activity graph. Sample mode: made-up levels (DEMO), seeded so every load looks the same.
+  // Live mode: real data, one mark on the day each of your repos was last pushed to.
+  const portrait = innerWidth / innerHeight < 0.8, cols = portrait ? 26 : 52, r = rng(7);
+  const levels = ["#16161d", "#26330f", "#4b7410", "#8cc21a", "#c6ff3d"];
+  const day = 864e5, today = new Date(); today.setHours(0, 0, 0, 0);
+  const first = today.getTime() - ((cols - 1) * 7 + today.getDay()) * day, perDay = {};
+  (D.pushed || []).forEach((p) => { const t = new Date(p); t.setHours(0, 0, 0, 0); const k = Math.round((t - first) / day); if (k >= 0) perDay[k] = (perDay[k] || 0) + 1; });
+  let html = "", inRange = 0;
+  for (let c = 0; c < cols; c++) for (let d = 0; d < 7; d++) {
+    let lv;
+    if (D.live) { const n = perDay[c * 7 + d] || 0; inRange += n; lv = Math.min(4, n ? n + 1 : 0); }
+    else { const busy = 0.35 + 0.35 * Math.sin(c / 6) + (d > 0 && d < 6 ? 0.2 : -0.15); lv = Math.max(0, Math.min(4, Math.floor(r() * busy * 5))); }
+    html += `<i class="cell" data-c="${levels[lv]}"></i>`;
+  }
+  $(".cells").innerHTML = html;
+  $(".cells").style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+  if (D.live && !inRange) $(".graph").style.display = "none"; // no pushes in this window: hide the empty grid
+  $(".contrib").textContent = D.live ? `${inRange} repos pushed to in the last ${cols === 52 ? "year" : "6 months"}` : "1,284 contributions in the last year (sample)";
+  // languages
+  let acc = 0;
+  $(".donut").innerHTML = D.langs.map(([l, pc]) => { const a = acc; acc += pc;
+    return `<circle cx="100" cy="100" r="80" fill="none" stroke="${LANG_COLORS[l] || "#8a8a99"}" stroke-width="22" data-a="${a}" data-b="${acc}"/>`; }).join("");
+  $(".legend").innerHTML = D.langs.map(([l, pc]) => `<li><span>${l}</span><span class="track"><i style="background:${LANG_COLORS[l] || "#8a8a99"}"></i></span><span class="pc" data-to="${pc}">0%</span></li>`).join("");
+  $(".lcount").dataset.to = D.stats.find((s) => s.l === "languages").v;
+}
+
+/* ------------------------------ Particle name ------------------------------ */
+const cv = $("#particles"), cx = cv.getContext("2d");
+const P = { assemble: 0, explode: 0, wave: -1, list: [], colors: [], W: 0, H: 0 };
+const mouse = { x: -9999, y: -9999 };
+function buildParticles(lines) {
+  const dpr = Math.min(devicePixelRatio || 1, 2), W = cv.clientWidth, H = cv.clientHeight;
+  cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); P.W = W; P.H = H;
+  const portrait = W / H < 0.8, rows = portrait ? lines.short : [lines.name];
+  let fs = portrait ? Math.min(W * 0.29, H * 0.16) : Math.min(W * 0.135, H * 0.27);
+  const off = document.createElement("canvas"); off.width = W; off.height = H;
+  const o = off.getContext("2d"); o.fillStyle = "#fff"; o.textAlign = "center"; o.textBaseline = "middle";
+  o.font = `700 ${fs}px "Space Grotesk"`;
+  const widest = Math.max(...rows.map((t) => o.measureText(t).width));
+  if (widest > W * 0.92) { fs *= (W * 0.92) / widest; o.font = `700 ${fs}px "Space Grotesk"`; }
+  rows.forEach((t, i) => o.fillText(t, W / 2, H * 0.42 + (i - (rows.length - 1) / 2) * fs * 0.95));
+  const data = o.getImageData(0, 0, W, H).data, step = Math.max(3, Math.round(fs / 34));
+  const stops = [[139, 108, 255], [61, 224, 255], [198, 255, 61]], N = 24;
+  P.colors = Array.from({ length: N }, (_, i) => { const t = i / (N - 1) * 2, k = Math.min(1, Math.floor(t)), f = t - k;
+    const c = stops[k].map((v, j) => Math.round(v + (stops[k + 1][j] - v) * f)); return `rgb(${c})`; });
+  const old = P.list; P.list = [];
+  for (let y = 0; y < H; y += step) for (let x = 0; x < W; x += step) {
+    if (data[(y * W + x) * 4 + 3] < 128) continue;
+    const a = Math.random() * Math.PI * 2, far = (0.5 + Math.random()) * Math.max(W, H);
+    const prev = old[P.list.length];
+    P.list.push({ hx: x, hy: y, x: prev ? prev.x : Math.random() * W, y: prev ? prev.y : Math.random() * H, vx: 0, vy: 0,
+      sx: W / 2 + Math.cos(a) * far * 0.6, sy: H / 2 + Math.sin(a) * far * 0.6,
+      ex: Math.cos(a) * far, ey: Math.sin(a) * far, s: step * 0.62, ph: Math.random() * 6.28,
+      b: Math.min(N - 1, Math.floor((x / W) * N)) });
+  }
+  P.list.sort((p, q) => p.b - q.b);
+}
+cv.addEventListener("pointermove", (e) => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+cv.addEventListener("pointerleave", () => { mouse.x = mouse.y = -9999; });
+function drawParticles(time) {
+  const { W, H, list, colors } = P; if (!W) return;
+  cx.clearRect(0, 0, W, H);
+  const a = P.assemble, e = P.explode, cxm = W / 2, cym = H * 0.42, t = time * 0.001;
+  let cur = -1;
+  cx.globalAlpha = Math.max(0, 1 - e * 0.85);
+  for (const p of list) {
+    let tx = p.sx + (p.hx - p.sx) * a + p.ex * e + Math.sin(t * 1.6 + p.ph) * 0.7;
+    let ty = p.sy + (p.hy - p.sy) * a + p.ey * e + Math.cos(t * 1.3 + p.ph) * 0.7;
+    p.vx += (tx - p.x) * 0.075; p.vy += (ty - p.y) * 0.075;
+    const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
+    if (d2 < 9000) { const f = (1 - d2 / 9000) * 4, d = Math.sqrt(d2) || 1; p.vx += (dx / d) * f; p.vy += (dy / d) * f; }
+    if (P.wave > 0) { const wx = p.x - cxm, wy = p.y - cym, d = Math.hypot(wx, wy) || 1, g = Math.abs(d - P.wave);
+      if (g < 70) { const f = (1 - g / 70) * 3.2; p.vx += (wx / d) * f; p.vy += (wy / d) * f; } }
+    p.vx *= 0.8; p.vy *= 0.8; p.x += p.vx; p.y += p.vy;
+    if (p.b !== cur) { cur = p.b; cx.fillStyle = colors[cur]; }
+    const s = p.s * (1 + e * 3.5);
+    cx.fillRect(p.x - s / 2, p.y - s / 2, s, s);
+  }
+  cx.globalAlpha = 1;
+}
+
+/* ------------------------------ Boot + all scroll animations ------------------------------ */
+Promise.all([loadData(), document.fonts.load('700 100px "Space Grotesk"'), document.fonts.load('italic 100px "Instrument Serif"'),
+  document.fonts.load('400 20px "JetBrains Mono"')]).then(([D]) => document.fonts.ready.then(() => start(D)));
+
+function start(D) {
+  render(D);
+  buildParticles(D.user);
+  let lastW = innerWidth;
+  addEventListener("resize", () => { if (innerWidth !== lastW) { lastW = innerWidth; buildParticles(D.user); } });
+  gsap.ticker.add((time) => drawParticles(time * 1000));
+
+  const mm = gsap.matchMedia();
+  mm.add({ motion: "(prefers-reduced-motion: no-preference)", reduce: "(prefers-reduced-motion: reduce)" }, (ctx) => {
+    if (ctx.conditions.reduce) {
+      $(".boot").remove(); document.body.classList.remove("loading");
+      P.assemble = 1; P.list.forEach((p) => { p.x = p.hx; p.y = p.hy; });
+      $$(".cell").forEach((c) => (c.style.background = c.dataset.c));
+      $$(".num b").forEach((b) => (b.textContent = (+b.dataset.to).toLocaleString("en-IN")));
+      return;
+    }
+
+    /* ambient: aurora drifts, the status dot pulses, card art turns slowly */
+    $$(".blob").forEach((b, i) => gsap.to(b, { x: () => gsap.utils.random(-15, 15) + "vw", y: () => gsap.utils.random(-12, 12) + "vh", scale: () => gsap.utils.random(0.8, 1.25),
+      duration: 7 + i * 2, ease: "sine.inOut", repeat: -1, yoyo: true, repeatRefresh: true }));
+    gsap.to(".pulse", { boxShadow: "0 0 0 10px #c6ff3d00", duration: 1.4, repeat: -1, ease: "power1.out" });
+    gsap.to(".spin", { rotation: 360, svgOrigin: "200 200", duration: 90, ease: "none", repeat: -1 });
+
+    /* 0. BOOT: Claude reads GitHub, then the terminal splits open */
+    const heroSplit = SplitText.create(".hero-ui h1", { type: "words", mask: "words" });
+    gsap.set(".nav > *, .status", { autoAlpha: 0, y: -14 });
+    gsap.set(heroSplit.words, { yPercent: 110 });
+    const boot = gsap.timeline({ delay: 0.3 });
+    boot.to(".typed", { text: { value: `build my portfolio from <b>github.com/${D.user.login}</b>` }, duration: 1.2, ease: "none" });
+    $$(".term .line").forEach((ln, i) => {
+      boot.set(ln, { visibility: "visible" }, i ? ">-0.05" : "+=0.15")
+          .to(ln.querySelector(".t"), { scrambleText: { text: ln.dataset.text, chars: "lowerCase", speed: 1.2 }, duration: 0.42 })
+          .to(ln.querySelector(".ok"), { text: "done", duration: 0.12 }, ">-0.02")
+          .to(".prog i", { scaleX: (i + 1) / 5, duration: 0.3, ease: "power2.out" }, "<");
+    });
+    boot.to(".term", { scale: 0.94, autoAlpha: 0, duration: 0.35, ease: "power2.in" }, "+=0.25")
+        .to(".boot .bt", { yPercent: -100, duration: 1, ease: "expo.inOut" }, "-=0.05")
+        .to(".boot .bb", { yPercent: 100, duration: 1, ease: "expo.inOut" }, "<")
+        .add(() => { document.body.classList.remove("loading"); $(".boot").style.display = "none"; })
+        .to(P, { assemble: 1, duration: 2.4, ease: "expo.out" }, "-=0.85")
+        .to(heroSplit.words, { yPercent: 0, stagger: 0.05, duration: 0.9, ease: "power4.out" }, "-=1.5")
+        .to(".nav > *, .status", { autoAlpha: 1, y: 0, stagger: 0.08, duration: 0.6, ease: "power3.out" }, "<+0.2")
+        .fromTo(P, { wave: 1 }, { wave: () => Math.hypot(P.W, P.H), duration: 1.6, ease: "power1.in", immediateRender: false }, "-=0.6")
+        .set(P, { wave: -1 });
+
+    /* 1. HERO: scrolling blows the name apart toward you */
+    gsap.timeline({ scrollTrigger: { trigger: "#hero", start: "top top", end: "+=120%", scrub: 1, pin: true } })
+      .to(P, { explode: 1, ease: "power2.in", duration: 1 }, 0)
+      .to(".hero-ui, .nav", { autoAlpha: 0, y: -50, duration: 0.35 }, 0)
+      .to(".b1", { scale: 1.5, duration: 1 }, 0);
+
+    /* 2. STATS: words rise, numbers count up, the contribution graph fills like a wave */
+    const statsH = SplitText.create(".stats .h2", { type: "words", mask: "words" });
+    const nums = $$(".num b").map((b) => ({ el: b, to: +b.dataset.to, v: 0 }));
+    const cells = $$(".cell");
+    const st = gsap.timeline({ defaults: { ease: "power3.out" },
+      scrollTrigger: { trigger: "#stats", start: "top top", end: "+=170%", scrub: 1, pin: true } });
+    st.from(".stats .eyebrow", { autoAlpha: 0, y: 20, duration: 0.3 }, 0)
+      .from(statsH.words, { yPercent: 110, stagger: 0.06, duration: 0.5 }, 0.05)
+      .from(".num", { autoAlpha: 0, y: 40, stagger: 0.08, duration: 0.4 }, 0.25)
+      .to(nums, { v: (i, o) => o.to, duration: 1.1, ease: "power2.out", stagger: 0.08,
+          onUpdate() { nums.forEach((o) => (o.el.textContent = Math.round(o.v).toLocaleString("en-IN"))); } }, 0.3)
+      .from(".graph", { autoAlpha: 0, y: 40, duration: 0.4 }, 0.4)
+      .fromTo(cells, { scale: 0, backgroundColor: "#16161d" }, { scale: 1, backgroundColor: (i, el) => el.dataset.c, duration: 0.3, ease: "back.out(3)",
+          stagger: { grid: "auto", from: "start", axis: null, amount: 1.1 } }, 0.55)
+      .to(cells, { y: -6, duration: 0.15, yoyo: true, repeat: 1, ease: "sine.inOut", stagger: { grid: "auto", from: "start", axis: "x", amount: 0.7 } }, 1.75)
+      .to({}, { duration: 0.3 });
+
+    /* 3. MARQUEE: speed and direction follow your scroll */
+    const loops = [gsap.to(".r1", { xPercent: -50, duration: 24, ease: "none", repeat: -1 }),
+                   gsap.fromTo(".r2", { xPercent: -50 }, { xPercent: 0, duration: 28, ease: "none", repeat: -1 })];
+    const skew = gsap.quickTo(".row", "skewX", { duration: 0.5, ease: "power3" });
+    let settle;
+    ScrollTrigger.create({ trigger: "#marq", start: "top bottom", end: "bottom top", onUpdate(self) {
+      const v = self.getVelocity(), boost = 1 + Math.min(Math.abs(v) / 220, 9);
+      loops.forEach((l) => gsap.to(l, { timeScale: boost * self.direction, duration: 0.2, overwrite: true }));
+      skew(gsap.utils.clamp(-16, 16, v / -140));
+      settle && settle.kill();
+      settle = gsap.delayedCall(0.2, () => { skew(0); loops.forEach((l) => gsap.to(l, { timeScale: self.direction, duration: 0.8, overwrite: true })); });
+    } });
+
+    /* 4. WORK: each project card slides up and the one below sinks back into the deck */
+    const cards = $$(".card");
+    $$(".card .path").forEach((el) => { el.dataset.text = el.textContent; el.textContent = ""; });
+    const workH = SplitText.create(".work-head h2", { type: "chars", mask: "chars" });
+    const titleSplits = cards.map((c) => SplitText.create($("h3", c), { type: "chars", mask: "chars" }));
+    gsap.set(cards.slice(1), { yPercent: 115, rotationX: -18 });
+    const wk = gsap.timeline({ scrollTrigger: { trigger: "#work", start: "top top", end: () => "+=" + cards.length * 85 + "%", scrub: 1, pin: true, invalidateOnRefresh: true } });
+    wk.from(workH.chars, { yPercent: 110, stagger: 0.03, duration: 0.4, ease: "power3.out" }, 0)
+      .from(cards[0], { yPercent: 40, autoAlpha: 0, duration: 0.5, ease: "power3.out" }, 0);
+    cards.forEach((c, i) => {
+      const at = i === 0 ? 0.25 : i * 1.1;
+      if (i > 0) {
+        wk.to(c, { yPercent: 0, rotationX: 0, duration: 0.8, ease: "power2.out" }, at)
+          .to(cards.slice(0, i), { scale: (j) => 1 - (i - j) * 0.05, yPercent: (j) => -(i - j) * 4.5, duration: 0.8, ease: "power2.out" }, at)
+          .to($(".shade", cards[i - 1]), { opacity: 0.55, duration: 0.8 }, at);
+      }
+      wk.from(titleSplits[i].chars, { yPercent: 110, stagger: 0.025, duration: 0.45, ease: "power3.out" }, at + 0.3)
+        .from(c.querySelectorAll(".art .d"), { drawSVG: 0, stagger: 0.02, duration: 0.7, ease: "power2.out" }, at + 0.2)
+        .from(c.querySelectorAll(".art .p"), { scale: 0, transformOrigin: "50% 50%", stagger: 0.01, duration: 0.35, ease: "back.out(3)" }, at + 0.45)
+        .from(c.querySelectorAll(".meta, p, .tags span, .gh span"), { autoAlpha: 0, y: 18, stagger: 0.04, duration: 0.35, ease: "power2.out" }, at + 0.35)
+        .to($(".path", c), { scrambleText: { text: $(".path", c).dataset.text, chars: "lowerCase", speed: 1 }, duration: 0.5 }, at + 0.3);
+    });
+    wk.to({}, { duration: 0.4 });
+
+    /* 5. LANGUAGES: the donut draws segment by segment while the bars fill */
+    const lt = gsap.timeline({ defaults: { ease: "power2.out" },
+      scrollTrigger: { trigger: "#langs", start: "top 70%", end: "center 45%", scrub: 1 } });
+    const segs = $$(".donut circle");
+    segs.forEach((c, i) => lt.fromTo(c, { drawSVG: `${c.dataset.a}% ${c.dataset.a}%` }, { drawSVG: `${+c.dataset.a + 0.6}% ${c.dataset.b}%`, duration: 0.5 }, i * 0.35));
+    lt.from(".legend li", { autoAlpha: 0, x: -30, stagger: 0.25, duration: 0.4 }, 0)
+      .from(".legend .track i", { scaleX: 0, stagger: 0.25, duration: 0.6 }, 0.1)
+      .from(".langs .h2", { autoAlpha: 0, y: 40, duration: 0.5 }, 0)
+      .to({ v: 0 }, { v: 1, duration: segs.length * 0.35, onUpdate() { const p = this.progress();
+        $$(".legend .pc").forEach((el) => (el.textContent = Math.round(el.dataset.to * p) + "%"));
+        $(".lcount").textContent = Math.round($(".lcount").dataset.to * p); } }, 0)
+      .from(".donut", { rotation: -200, scale: 0.6, duration: segs.length * 0.35, ease: "power3.out" }, 0);
+
+    /* 6. CONTACT: letters flip up in 3D, the button is magnetic */
+    const big = SplitText.create(".contact .big", { type: "chars" });
+    gsap.timeline({ scrollTrigger: { trigger: "#contact", start: "top 60%", toggleActions: "play none none reverse" } })
+      .from(".contact .eyebrow", { autoAlpha: 0, y: 20, duration: 0.5 })
+      .from(big.chars, { rotationX: -100, yPercent: 60, autoAlpha: 0, transformOrigin: "50% 100%", stagger: 0.035, duration: 1, ease: "expo.out" }, 0.1)
+      .from(".btn", { scale: 0, duration: 0.8, ease: "back.out(2.4)" }, 0.7)
+      .from(".socials span, .foot span", { autoAlpha: 0, y: 16, stagger: 0.06, duration: 0.5 }, 0.9)
+      .to(".b3", { opacity: 0.32, scale: 1.4, duration: 1.4 }, 0);
+    const btn = $(".btn"), bx = gsap.quickTo(btn, "x", { duration: 0.4, ease: "power3" }), by = gsap.quickTo(btn, "y", { duration: 0.4, ease: "power3" });
+    btn.addEventListener("mousemove", (e) => { const r = btn.getBoundingClientRect(); bx((e.clientX - r.left - r.width / 2) * 0.4); by((e.clientY - r.top - r.height / 2) * 0.4); });
+    btn.addEventListener("mouseleave", () => { bx(0); by(0); });
+  });
+}
+</script>
+</body>
+</html>
