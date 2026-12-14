@@ -12,11 +12,12 @@ Every guide lives in its own folder. Open the folder, then open the PDF. GitHub 
 | [AI 3D Portfolio](ai-3d-portfolio/) | Build a 3D developer portfolio with an AI code IDE in 5 steps, the exact prompts, deploy on Vercel, custom domain | PORTFOLIO |
 | [RAG Design](rag/) | Retrieval Augmented Generation step by step with diagrams, fixing wrong chunks (hybrid search, reranking), testing, production, interview answers, and a small working Python script for your own PDFs | RAG |
 | [GSAP Skills Portfolio](gsap-animations/) | The official GSAP skills for Claude Code, Cursor and Codex, the 1-command install, the prompt, and a full animated portfolio site that builds itself from your GitHub username | ANIMATE |
+| [GitHub Profile, Alive](github-profile/) | A free Claude Code skill that makes your GitHub profile alive: dark animated panels, a 3D city of your contributions with your stats, a fish that eats your empty days, a local preview first, and a daily update | GITHUB |
 
 Comment the keyword on the reel and the link comes to your DM. Or just grab it here.
 
 ## License
 
 Guides: [CC BY-NC 4.0](LICENSE). Free to read and share with credit, not for resale.
-Code samples (like `rag/rag.py` and `gsap-animations/portfolio/`): free to use in your own projects, including commercial ones.
+Code samples (like `rag/rag.py`, `gsap-animations/portfolio/` and `github-profile/github-profile-alive/`): free to use in your own projects, including commercial ones.
 Third-party skills and tools mentioned in the guides belong to their authors, under their own licenses.
