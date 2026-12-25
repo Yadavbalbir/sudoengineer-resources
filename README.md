@@ -15,6 +15,7 @@ Every guide lives in its own folder. Open the folder, then open the PDF. GitHub 
 | [GitHub Profile, Alive](github-profile/) | A free Claude Code skill that makes your GitHub profile alive: dark animated panels, a 3D city of your contributions with your stats, a fish that eats your empty days, a local preview first, and a daily update | GITHUB |
 | [Coaching Online](coaching-lms/) | Build a coaching LMS with Claude (student login, lectures, tests, teacher panel), put it live on Vercel, buy and connect your own domain, professional email, launch checklist, and the sample site from the reel | BUSINESS |
 | [Big Tech Jobs](big-tech-jobs/) | How to get into Google, Microsoft and Amazon in 7 steps: official career links, 3 referral messages to copy, a DSA + HLD + LLD checklist, a resume match sheet and a project story sheet | CAREER |
+| [GSoC 2027](gsoc-2027/) | Google Summer of Code roadmap: who can apply, the stipend for India, every 2027 date, a week by week plan, 4 messages for mentors, and a proposal outline | GSOC |
 
 Comment the keyword on the reel and the link comes to your DM. Or just grab it here.
 
