@@ -17,7 +17,7 @@ Every guide lives in its own folder. Open the folder, then open the PDF. GitHub 
 | [Big Tech Jobs](big-tech-jobs/) | How to get into Google, Microsoft and Amazon in 7 steps: official career links, 3 referral messages to copy, a DSA + HLD + LLD checklist, a resume match sheet and a project story sheet | CAREER |
 | [GSoC 2027](gsoc-2027/) | Google Summer of Code roadmap: who can apply, the stipend for India, every 2027 date, a week by week plan, 4 messages for mentors, and a proposal outline | GSOC |
 | [First Pull Request](first-pull-request/) | Your first open source contribution in 6 steps: finding an issue, every Git command, what to write in the pull request, answering a review, and fixes for common Git errors | FORK |
-| [AI Engineer Roadmap](ai-engineer-roadmap/) | Zero to job-ready in 10 steps: checklists, free resources with links, 5 portfolio projects, a 12-month plan, and how AI engineering interviews work | AI |
+| [AI Engineer Roadmap](ai-engineer-roadmap/) | A 30-day plan with a YouTube video for every step (English and Hindi), 5 portfolio projects, and how AI engineering interviews work | AI |
 
 Comment the keyword on the reel and the link comes to your DM. Or just grab it here.
 
