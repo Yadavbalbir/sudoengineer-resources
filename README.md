@@ -16,6 +16,7 @@ Every guide lives in its own folder. Open the folder, then open the PDF. GitHub 
 | [Coaching Online](coaching-lms/) | Build a coaching LMS with Claude (student login, lectures, tests, teacher panel), put it live on Vercel, buy and connect your own domain, professional email, launch checklist, and the sample site from the reel | BUSINESS |
 | [Big Tech Jobs](big-tech-jobs/) | How to get into Google, Microsoft and Amazon in 7 steps: official career links, 3 referral messages to copy, a DSA + HLD + LLD checklist, a resume match sheet and a project story sheet | CAREER |
 | [GSoC 2027](gsoc-2027/) | Google Summer of Code roadmap: who can apply, the stipend for India, every 2027 date, a week by week plan, 4 messages for mentors, and a proposal outline | GSOC |
+| [First Pull Request](first-pull-request/) | Your first open source contribution in 6 steps: finding an issue, every Git command, what to write in the pull request, answering a review, and fixes for common Git errors | FORK |
 
 Comment the keyword on the reel and the link comes to your DM. Or just grab it here.
 
