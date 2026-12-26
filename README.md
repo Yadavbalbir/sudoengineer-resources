@@ -18,6 +18,7 @@ Every guide lives in its own folder. Open the folder, then open the PDF. GitHub 
 | [GSoC 2027](gsoc-2027/) | Google Summer of Code roadmap: who can apply, the stipend for India, every 2027 date, a week by week plan, 4 messages for mentors, and a proposal outline | GSOC |
 | [First Pull Request](first-pull-request/) | Your first open source contribution in 6 steps: finding an issue, every Git command, what to write in the pull request, answering a review, and fixes for common Git errors | FORK |
 | [AI Engineer Roadmap](ai-engineer-roadmap/) | A 30-day plan with a YouTube video for every step (English and Hindi), 5 portfolio projects, and how AI engineering interviews work | AI |
+| [Learn AI](learn-ai/) | AI for beginners, step by step: a 14-day plan, prompts to copy, and YouTube videos (English and Hindi) for research, PPT, posters, automation, AI agents, RAG, MCP, Python and SQL | LEARN |
 
 Comment the keyword on the reel and the link comes to your DM. Or just grab it here.
 
