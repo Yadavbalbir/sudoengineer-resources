@@ -19,6 +19,7 @@ Every guide lives in its own folder. Open the folder, then open the PDF. GitHub 
 | [First Pull Request](first-pull-request/) | Your first open source contribution in 6 steps: finding an issue, every Git command, what to write in the pull request, answering a review, and fixes for common Git errors | FORK |
 | [AI Engineer Roadmap](ai-engineer-roadmap/) | A 30-day plan with a YouTube video for every step (English and Hindi), 5 portfolio projects, and how AI engineering interviews work | AI |
 | [Learn AI](learn-ai/) | AI for beginners, step by step: a 14-day plan, prompts to copy, and YouTube videos (English and Hindi) for research, PPT, posters, automation, AI agents, RAG, MCP, Python and SQL | LEARN |
+| [CI/CD, made simple](cicd/) | What CI/CD is, told as a food order, a small practice project with a real GitHub Actions pipeline explained part by part, 15 common interview questions with answers, and YouTube videos (English and Hindi) | CICD |
 
 Comment the keyword on the reel and the link comes to your DM. Or just grab it here.
 
