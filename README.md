@@ -20,6 +20,7 @@ Every guide lives in its own folder. Open the folder, then open the PDF. GitHub 
 | [AI Engineer Roadmap](ai-engineer-roadmap/) | A 30-day plan with a YouTube video for every step (English and Hindi), 5 portfolio projects, and how AI engineering interviews work | AI |
 | [Learn AI](learn-ai/) | AI for beginners, step by step: a 14-day plan, prompts to copy, and YouTube videos (English and Hindi) for research, PPT, posters, automation, AI agents, RAG, MCP, Python and SQL | LEARN |
 | [CI/CD, made simple](cicd/) | What CI/CD is, told as a food order, a small practice project with a real GitHub Actions pipeline explained part by part, 15 common interview questions with answers, and YouTube videos (English and Hindi) | CICD |
+| [Interview Prompt](interview-prompt/) | One Claude prompt that finds the risky lines in your resume, gives you 10 questions from it, and runs a mock interview with a score for every answer, plus a sample run | INTERVIEW (resume reel) |
 
 Comment the keyword on the reel and the link comes to your DM. Or just grab it here.
 
